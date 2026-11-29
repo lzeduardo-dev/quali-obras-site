@@ -34,7 +34,7 @@
     },
     {
       "source": "/obra-5(\\.html)?",
-      "destination": "/obras/polo-rio-novo",
+      "destination": "/obras",
       "permanent": true
     },
     {
@@ -44,7 +44,7 @@
     },
     {
       "source": "/obra-7(\\.html)?",
-      "destination": "/obras/parque-das-aguas",
+      "destination": "/obras",
       "permanent": true
     },
     {
@@ -65,6 +65,16 @@
     {
       "source": "/obras/casa-dos-ipes",
       "destination": "/obras/colegio-cubo",
+      "permanent": true
+    },
+    {
+      "source": "/obras/polo-rio-novo",
+      "destination": "/obras",
+      "permanent": true
+    },
+    {
+      "source": "/obras/parque-das-aguas",
+      "destination": "/obras",
       "permanent": true
     }
   ]
