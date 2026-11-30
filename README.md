@@ -71,7 +71,7 @@ O script respeita `prefers-reduced-motion`.
 ## Pendências (TODO)
 
 - [ ] **Formulário**: hoje só mostra a confirmação. Integrar o envio em `js/main.js` (procure `TODO`): backend próprio, Formspree, EmailJS ou similar. Também enviar o e-mail de confirmação ao cliente, que o texto da página promete.
-- [ ] **Dados reais** no lugar dos colchetes `[...]`: telefone, WhatsApp (`https://wa.me/550000000000`), e-mail, endereço, CNPJ, horário de atendimento, links de Instagram/LinkedIn, nomes e descrições das obras, prazo do orçamento e anos de garantia no FAQ, porte mínimo de obra.
+- [ ] **Dados reais** no lugar dos colchetes `[...]`: telefone, WhatsApp (`https://wa.me/5521964083441`), e-mail, endereço, CNPJ, horário de atendimento, links de Instagram/LinkedIn, nomes e descrições das obras, prazo do orçamento e anos de garantia no FAQ, porte mínimo de obra.
 - [ ] **Imagens**: `hero-canteiro.jpg`, `obra-escola.jpg`, `obra-escritorio.jpg`, `obra-farmacia.jpg` e o vídeo foram gerados por IA. A farmácia tem um nome fictício na fachada. Trocar por fotos reais da empresa.
 - [ ] `obra-guindaste.jpg` tem baixa resolução (610×327): substituir por uma versão maior.
 - [ ] Revisar a responsividade no celular: a linha do tempo de "Como trabalhamos" pressupõe 4 colunas.
