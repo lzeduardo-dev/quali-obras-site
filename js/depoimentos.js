@@ -38,6 +38,27 @@
     card.addEventListener('focusin', stop);
     card.addEventListener('focusout', start);
   }
+  // reserva a altura do depoimento mais longo, para a página não pular quando o texto troca
+  function lockHeight() {
+    const q = el('quote');
+    const atual = q.textContent;
+    q.style.minHeight = '';
+    let max = 0;
+    T.forEach((t) => { q.textContent = t.quote; max = Math.max(max, q.offsetHeight); });
+    q.textContent = atual;
+    q.style.minHeight = max + 'px';
+  }
+  // recalcula quando a largura do card muda (rotação do celular, janela redimensionada)
+  let lastWidth = 0;
+  if (window.ResizeObserver && card) {
+    new ResizeObserver(() => {
+      const w = Math.round(card.clientWidth);
+      if (w !== lastWidth) { lastWidth = w; lockHeight(); }
+    }).observe(card);
+  }
+
   render(0);
+  lockHeight();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(lockHeight);
   start();
 })();
