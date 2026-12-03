@@ -148,4 +148,5 @@ div:has(> [data-count]) {
   #duvidas [data-faq-panel] > p { padding-right: 0 !important; }
 
   #depoimentos figure { padding: 36px 24px 32px !important; min-height: 0 !important; gap: 28px !important; border-radius: 18px !important; }
+  #depoimentos [data-t-logo] { top: 28px !important; right: 24px !important; height: 44px !important; max-width: 150px !important; }
 }

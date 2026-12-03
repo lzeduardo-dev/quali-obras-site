@@ -21,6 +21,12 @@
     el('name').textContent = t.name;
     el('detail').textContent = t.detail;
     el('link').setAttribute('href', t.href);
+    const logo = el('logo');
+    if (logo) {
+      logo.hidden = !t.logo;
+      if (t.logo) { logo.src = t.logo; logo.alt = t.empresa || ''; }
+      if (t.logo && g && !reduce) g.fromTo(logo, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power2.out' });
+    }
     if (g && !reduce) g.fromTo(quoteBox.children, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', stagger: 0.12 });
   }
   function progress() {
