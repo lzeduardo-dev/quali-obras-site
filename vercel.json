@@ -8,72 +8,12 @@
       "permanent": false
     },
     {
-      "source": "/obra-1(\\.html)?",
-      "destination": "/obras/colegio-matriz",
-      "permanent": true
-    },
-    {
-      "source": "/obra-2(\\.html)?",
-      "destination": "/obras/othon-palace",
-      "permanent": true
-    },
-    {
-      "source": "/obra-3(\\.html)?",
+      "source": "/obra-([1-7])(\\.html)?",
       "destination": "/obras",
       "permanent": true
     },
     {
-      "source": "/obras/esquina-bela-vista",
-      "destination": "/obras",
-      "permanent": true
-    },
-    {
-      "source": "/obra-4(\\.html)?",
-      "destination": "/obras/hotel-janeiro",
-      "permanent": true
-    },
-    {
-      "source": "/obra-5(\\.html)?",
-      "destination": "/obras",
-      "permanent": true
-    },
-    {
-      "source": "/obra-6(\\.html)?",
-      "destination": "/obras/colegio-cubo",
-      "permanent": true
-    },
-    {
-      "source": "/obra-7(\\.html)?",
-      "destination": "/obras",
-      "permanent": true
-    },
-    {
-      "source": "/obras/colegio-vila-aurora",
-      "destination": "/obras/colegio-matriz",
-      "permanent": true
-    },
-    {
-      "source": "/obras/sede-atlantico",
-      "destination": "/obras/othon-palace",
-      "permanent": true
-    },
-    {
-      "source": "/obras/mirante-do-vale",
-      "destination": "/obras/hotel-janeiro",
-      "permanent": true
-    },
-    {
-      "source": "/obras/casa-dos-ipes",
-      "destination": "/obras/colegio-cubo",
-      "permanent": true
-    },
-    {
-      "source": "/obras/polo-rio-novo",
-      "destination": "/obras",
-      "permanent": true
-    },
-    {
-      "source": "/obras/parque-das-aguas",
+      "source": "/obras/(.+)",
       "destination": "/obras",
       "permanent": true
     }

@@ -1,6 +1,6 @@
 """Servidor local do site com URLs amigáveis, do mesmo jeito que a Vercel (cleanUrls).
 
-- /servicos serve servicos.html e /obras/sede-atlantico serve obras/sede-atlantico.html
+- /servicos serve servicos.html e /obras serve obras.html
 - /servicos.html e /index.html redirecionam para /servicos e /
 - sem cache, para ver cada mudança ao recarregar
 

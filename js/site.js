@@ -1,4 +1,4 @@
-/* Quali Obras — páginas internas (Serviços, Obras, Sobre, páginas de obra) */
+/* Quali Obras — páginas internas (Serviços, Obras, Sobre) */
 (function () {
   'use strict';
   const root = document.getElementById('app');
@@ -135,9 +135,9 @@
       card.addEventListener('mouseleave', () => { g.to(card, { y: 0, boxShadow: '0 0 0 rgba(0,0,0,0)', duration: 0.35 }); if (bar) g.to(bar, { scaleX: 0, duration: 0.35 }); });
     });
     root.querySelectorAll('[data-zoom]').forEach((w) => {
-      const img = w.querySelector('img'), ar = w.querySelector('[data-arrow]');
-      w.addEventListener('mouseenter', () => { if (img) g.to(img, { scale: 1.05, duration: 0.8, ease: 'power2.out' }); if (ar) g.to(ar, { x: 6, duration: 0.3 }); });
-      w.addEventListener('mouseleave', () => { if (img) g.to(img, { scale: 1, duration: 0.8, ease: 'power2.out' }); if (ar) g.to(ar, { x: 0, duration: 0.3 }); });
+      const img = w.querySelector('img');
+      w.addEventListener('mouseenter', () => { if (img) g.to(img, { scale: 1.05, duration: 0.8, ease: 'power2.out' }); });
+      w.addEventListener('mouseleave', () => { if (img) g.to(img, { scale: 1, duration: 0.8, ease: 'power2.out' }); });
     });
   }, root);
 })();

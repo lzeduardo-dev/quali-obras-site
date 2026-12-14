@@ -216,11 +216,6 @@
         cell.addEventListener('mouseenter', () => g.to(cell, { backgroundColor: '#EAF0FA', duration: 0.3 }));
         cell.addEventListener('mouseleave', () => g.to(cell, { backgroundColor: 'rgba(234,240,250,0)', duration: 0.4 }));
       });
-      root.querySelectorAll('[data-work]').forEach((w) => {
-        const t = w.querySelector('[data-work-title]'), ar = w.querySelector('[data-arrow]');
-        w.addEventListener('mouseenter', () => { if (t) g.to(t, { color: '#163A8C', duration: 0.3 }); if (ar) g.to(ar, { x: 6, duration: 0.3, ease: 'power2.out' }); });
-        w.addEventListener('mouseleave', () => { if (t) g.to(t, { color: '#141B2D', duration: 0.3 }); if (ar) g.to(ar, { x: 0, duration: 0.3 }); });
-      });
       root.querySelectorAll('[data-card]').forEach((card) => {
         const img = card.querySelector('img'), plus = card.querySelector('[data-plus]');
         card.addEventListener('mouseenter', () => { g.to(img, { scale: 1.06, duration: 0.8, ease: 'power2.out' }); if (plus) g.to(plus, { rotate: 90, scale: 1.1, duration: 0.4, ease: 'back.out(2)' }); });
