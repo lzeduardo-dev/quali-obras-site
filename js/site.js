@@ -28,7 +28,7 @@
         b.setAttribute('aria-selected', on ? 'true' : 'false');
         b.setAttribute('style', on ? activeStyle : inactiveStyle);
         const spans = b.children; const sub = spans[0] && spans[0].children[1];
-        if (sub) sub.style.color = on ? '#B9C6DE' : '#5B6577';
+        if (sub) sub.style.color = on ? '#B9C6DE' : '#4A5468';
         if (spans[1]) spans[1].setAttribute('style', on ? circleOn : circleOff);
       });
       const v = SV[k];
@@ -76,7 +76,7 @@
         b.setAttribute('style', on ? onStyle : offStyle);
         const cnt = b.querySelector('[data-fcount]');
         cnt.textContent = label === 'Todas' ? byMethod.length : byMethod.filter((c) => c.dataset.cat === label).length;
-        cnt.style.color = on ? '#9CC0EC' : '#5B6577';
+        cnt.style.color = on ? '#9CC0EC' : '#4A5468';
       });
       countLabel.textContent = visible.length + (visible.length === 1 ? ' obra' : ' obras');
       grid.hidden = visible.length === 0; if (empty) empty.hidden = visible.length !== 0;

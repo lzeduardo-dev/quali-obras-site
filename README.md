@@ -44,7 +44,8 @@ quali-obras-site/
 
 ## Identidade visual
 
-- Paleta azul e branco: primário `#163A8C`, azul-escuro `#0B1E4D` / `#0A1838`, destaque `#3B74E0`, azul-claro `#9CC0EC`, fundo claro `#F5F7FB`, texto `#141B2D`, texto secundário `#5B6577`, linhas `#DCE2EC`.
+- Paleta azul e branco: primário `#163A8C`, azul-escuro `#0B1E4D` / `#0A1838`, destaque `#3B74E0`, azul-claro `#9CC0EC`, fundo claro `#F5F7FB`, texto `#141B2D`, texto secundário `#4A5468`, linhas `#DCE2EC`.
+- Logo: `assets/logo/qualiobra-marca.svg` (sem a assinatura "reformas especializadas", ilegível em tamanho pequeno) no cabeçalho e no rodapé.
 - Fontes (Google Fonts): **Manrope** (títulos, 700–800), **Inter** (texto), **Space Grotesk** (links do menu).
 - Botões arredondados (pílula) e títulos pequenos em maiúsculas precedidos de uma linha azul.
 

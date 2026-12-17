@@ -105,7 +105,7 @@
       const m2 = parseInt(area.value.replace(/\D/g, ''), 10);
       const abaixo = m2 > 0 && m2 < MIN_M2;
       aviso.textContent = abaixo ? 'Atendemos obras a partir de 400 m². Para áreas menores, fale com a gente antes pelo WhatsApp.' : 'Atendemos obras a partir de 400 m².';
-      aviso.style.color = abaixo ? '#B42318' : '#5B6577';
+      aviso.style.color = abaixo ? '#B42318' : '#4A5468';
     });
 
     const mostrarEnviado = (texto) => {

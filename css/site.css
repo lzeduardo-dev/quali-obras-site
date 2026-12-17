@@ -102,6 +102,9 @@ div:has(> [data-count]) {
 }
 
 @media (max-width: 760px) {
+  /* Rótulos pequenos em maiúsculas (trilha, etapas, categorias) um pouco maiores no celular */
+  #app section [style*="text-transform: uppercase"][style*="font-size: 13px"] { font-size: 14px !important; }
+
   /* Formulário de orçamento: uma coluna no celular */
   #orcamento-form { grid-template-columns: minmax(0, 1fr) !important; }
 
