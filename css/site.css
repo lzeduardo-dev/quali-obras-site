@@ -142,7 +142,7 @@ div:has(> [data-count]) {
   #escopo div:has(> [data-svc-media]) { gap: 32px !important; }
   #escopo [data-svc-panel] > div { padding-right: 0 !important; }
 
-  #portfolio [data-work][style*="min-height: 560px"] { min-height: 420px !important; }
+  #portfolio [data-work][style*="min-height: 560px"] { min-height: 480px !important; }
   #portfolio [data-work] > span:first-child { flex: 1 1 100% !important; aspect-ratio: 4 / 3 !important; }
 
   #duvidas [data-faq-panel] > p { padding-right: 0 !important; }
