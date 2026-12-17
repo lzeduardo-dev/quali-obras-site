@@ -5,19 +5,6 @@
 /* Âncoras (#formulario, #como-trabalhamos…) não ficam escondidas atrás do header fixo */
 section[id] { scroll-margin-top: 72px; }
 
-/* Marca "qualiobra" no meio do texto: acompanha o tamanho e a cor das letras ao redor.
-   As letras usam a cor do texto (currentColor) e o telhado da casinha fica no azul da marca. */
-.qo-marca {
-  display: inline-block; position: relative;
-  height: 1.12em; width: 5.04em; vertical-align: -0.265em;
-}
-.qo-marca::before, .qo-marca::after {
-  content: ""; position: absolute; inset: 0;
-  -webkit-mask: var(--qo-marca) no-repeat center / contain; mask: var(--qo-marca) no-repeat center / contain;
-}
-.qo-marca::before { --qo-marca: url(/assets/logo/marca-texto.svg); background: currentColor; }
-.qo-marca::after { --qo-marca: url(/assets/logo/marca-telhado.svg); background: #3B74E0; }
-
 /* Números (+200 obras, +100 mil m², +10 anos), na página inicial e no Sobre */
 div:has(> [data-count]) {
   font-family: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif !important;
@@ -115,6 +102,9 @@ div:has(> [data-count]) {
 }
 
 @media (max-width: 760px) {
+  /* Formulário de orçamento: uma coluna no celular */
+  #orcamento-form { grid-template-columns: minmax(0, 1fr) !important; }
+
   /* ---------- Espaçamento das seções: laterais de 24px e só os espaços grandes encolhem ---------- */
   #app section > div[style*="max-width: 1240px"] { padding-left: 24px !important; padding-right: 24px !important; }
   #app section > div[style*="padding: 160px 32px"], #app section > div[style*="padding: 140px 32px"],
@@ -129,7 +119,8 @@ div:has(> [data-count]) {
   #topo [data-hero-img] { object-position: center !important; } /* recorte vertical da foto do computador, com os engenheiros à vista */
   #topo h1 { font-size: 44px !important; }
   #topo p { font-size: 17px !important; }
-  #topo a[href="#formulario"] { align-self: stretch !important; justify-content: center; }
+  #topo p:last-child { font-size: 13px !important; }
+  #topo div[data-hero] > a { flex: 1 1 100%; justify-content: center; }
 
   section[aria-label^="Números"] > div { gap: 32px 0 !important; }
   section[aria-label^="Números"] > div > div { border-left: 0 !important; }

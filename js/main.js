@@ -14,16 +14,22 @@
     const q = (sel) => root.querySelectorAll(sel);
     const items = q('[data-svc-item]'), imgs = q('[data-svc-img]'), cards = q('[data-svc-card]');
     const on = { title: { color: '#141B2D' }, btn: { backgroundColor: '#0B1E4D', borderColor: '#0B1E4D', color: '#FFFFFF' } };
-    const off = { title: { color: '#6B7891' }, btn: { backgroundColor: 'rgba(11,30,77,0)', borderColor: '#C9D1DE', color: '#141B2D' } };
+    const off = { title: { color: '#2E3A52' }, btn: { backgroundColor: 'rgba(11,30,77,0)', borderColor: '#C9D1DE', color: '#141B2D' } };
     const parts = (n) => { const it = items[n]; return it ? { it, t: it.querySelector('[data-svc-title]'), b: it.querySelector('[data-svc-btn]'), p: it.querySelector('[data-svc-panel]'), btn: it.querySelector('button') } : null; };
     const nw = parts(k), od = old >= 0 ? parts(old) : null;
+    // O "+" do item aberto gira e vira "×": deixa claro que o item expande, não navega
+    const setIco = (pp, open, now) => {
+      const ico = pp.b && pp.b.querySelector('[data-svc-ico]'); if (!ico) return;
+      if (g && !now) g.to(ico, { rotation: open ? 45 : 0, transformOrigin: '50% 50%', duration: 0.5, ease: 'power2.out' });
+      else ico.style.transform = open ? 'rotate(45deg)' : '';
+    };
     if (nw) nw.btn.setAttribute('aria-expanded', 'true');
     if (od) od.btn.setAttribute('aria-expanded', 'false');
     const anim = g && !instant && true;
     if (!anim) {
       const set = (el, props) => { if (!el) return; if (g) g.set(el, props); else Object.assign(el.style, props); };
-      if (od) { set(od.t, off.title); set(od.b, off.btn); set(od.p, { height: '0px', opacity: 0 }); }
-      if (nw) { set(nw.t, on.title); set(nw.b, on.btn); set(nw.p, { height: 'auto', opacity: 1 }); }
+      if (od) { set(od.t, off.title); set(od.b, off.btn); set(od.p, { height: '0px', opacity: 0 }); setIco(od, false, true); }
+      if (nw) { set(nw.t, on.title); set(nw.b, on.btn); set(nw.p, { height: 'auto', opacity: 1 }); setIco(nw, true, true); }
       imgs.forEach((im, n) => set(im, { opacity: n === k ? 1 : 0 }));
       cards.forEach((c, n) => set(c, { opacity: n === k ? 1 : 0 }));
       return;
@@ -33,6 +39,7 @@
       g.to(od.p, { height: 0, opacity: 0, duration: 0.7, ease, overwrite: true });
       g.to(od.t, { ...off.title, duration: 0.5, ease: 'power2.out' });
       g.to(od.b, { ...off.btn, duration: 0.5, ease: 'power2.out' });
+      setIco(od, false);
       if (imgs[old]) g.to(imgs[old], { opacity: 0, duration: 1, ease: 'power2.inOut', overwrite: true });
       if (cards[old]) g.to(cards[old], { opacity: 0, y: -10, duration: 0.4, ease: 'power2.in', overwrite: true });
     }
@@ -40,6 +47,7 @@
       g.fromTo(nw.p, { height: nw.p.offsetHeight }, { height: 'auto', opacity: 1, duration: 0.7, ease, overwrite: true });
       g.to(nw.t, { ...on.title, duration: 0.5, ease: 'power2.out' });
       g.to(nw.b, { ...on.btn, duration: 0.5, ease: 'power2.out' });
+      setIco(nw, true);
     }
     if (imgs[k]) g.fromTo(imgs[k], { opacity: 0 }, { opacity: 1, duration: 0.8, ease: 'power2.out', overwrite: true });
     if (cards[k]) g.fromTo(cards[k], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, delay: 0.3, ease: 'power3.out', overwrite: true });
@@ -85,17 +93,58 @@
   const form = root.querySelector('#orcamento-form');
   const sent = root.querySelector('[data-sent]');
   if (form && sent) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
-      // TODO: enviar os dados (fetch para backend, Formspree, EmailJS etc.)
-      // const data = Object.fromEntries(new FormData(form));
+    const erro = form.querySelector('[data-form-erro]');
+    const enviar = form.querySelector('button[type="submit"]');
+    const sentMsg = sent.querySelector('[data-sent-msg]');
+    const textoEnviado = sentMsg ? sentMsg.textContent : '';
+
+    // Aviso do porte mínimo: fica vermelho quando a área informada é menor que 400 m²
+    const area = form.querySelector('[name="area"]'), aviso = form.querySelector('[data-area-aviso]');
+    const MIN_M2 = 400;
+    if (area && aviso) area.addEventListener('input', () => {
+      const m2 = parseInt(area.value.replace(/\D/g, ''), 10);
+      const abaixo = m2 > 0 && m2 < MIN_M2;
+      aviso.textContent = abaixo ? 'Atendemos obras a partir de 400 m². Para áreas menores, fale com a gente antes pelo WhatsApp.' : 'Atendemos obras a partir de 400 m².';
+      aviso.style.color = abaixo ? '#B42318' : '#5B6577';
+    });
+
+    const mostrarEnviado = (texto) => {
+      if (sentMsg) sentMsg.textContent = texto;
       form.hidden = true; form.style.display = 'none';
       sent.hidden = false; sent.style.display = 'flex';
       if (g) { g.from(sent, { opacity: 0, y: 30, duration: 0.6, ease: 'power3.out' }); g.from(sent.firstElementChild, { scale: 0, rotate: -90, duration: 0.7, delay: 0.15, ease: 'back.out(2)' }); }
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      if (erro) erro.hidden = true;
+      const dados = Object.fromEntries(new FormData(form));
+      const endpoint = (form.dataset.endpoint || '').trim();
+
+      // Sem serviço de e-mail configurado: o pedido abre no WhatsApp Comercial já escrito
+      if (!endpoint) {
+        const rotulos = { nome: 'Nome', whatsapp: 'WhatsApp', email: 'E-mail', tipo: 'Tipo de obra', local: 'Cidade ou bairro', area: 'Área aproximada (m²)', mensagem: 'Sobre a obra' };
+        const linhas = Object.entries(rotulos).filter(([k]) => (dados[k] || '').trim()).map(([k, r]) => `${r}: ${dados[k].trim()}`);
+        const texto = `Olá! Gostaria de solicitar um orçamento.\n\n${linhas.join('\n')}`;
+        window.open(`https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+        mostrarEnviado('Abrimos o WhatsApp com o seu pedido já escrito. É só enviar a mensagem por lá.');
+        return;
+      }
+
+      enviar.disabled = true; enviar.style.opacity = '0.6';
+      try {
+        const r = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+        if (!r.ok) throw new Error(String(r.status));
+        mostrarEnviado(textoEnviado);
+      } catch (err) {
+        if (erro) erro.hidden = false;
+      } finally {
+        enviar.disabled = false; enviar.style.opacity = '';
+      }
     });
     const reset = sent.querySelector('[data-reset]');
-    if (reset) reset.addEventListener('click', () => { form.reset(); sent.hidden = true; sent.style.display = 'none'; form.hidden = false; form.style.display = 'grid'; });
+    if (reset) reset.addEventListener('click', () => { form.reset(); if (area) area.dispatchEvent(new Event('input')); sent.hidden = true; sent.style.display = 'none'; form.hidden = false; form.style.display = 'grid'; });
   }
 
   /* ---------- Vídeo de fundo ---------- */
@@ -112,7 +161,7 @@
       const header = root.querySelector('[data-header]');
       if (header && ST) {
         g.set(header, { backgroundColor: 'rgba(10,24,56,0)' });
-        ST.create({ start: 80, end: 'max', onToggle: (self) => g.to(header, { backgroundColor: self.isActive ? 'rgba(10,24,56,0.94)' : 'rgba(10,24,56,0)', boxShadow: self.isActive ? '0 10px 30px rgba(5,14,40,0.25)' : '0 0 0 rgba(0,0,0,0)', duration: 0.35 }) });
+        ST.create({ start: 80, end: 'max', onToggle: (self) => g.to(header, { backgroundColor: self.isActive ? 'rgba(10,24,56,1)' : 'rgba(10,24,56,0)', boxShadow: self.isActive ? '0 8px 24px rgba(5,14,40,0.22)' : '0 0 0 rgba(0,0,0,0)', duration: 0.35 }) });
       }
       g.from('[data-float]', { y: 80, opacity: 0, duration: 0.8, delay: 1.2, ease: 'back.out(1.6)' });
       const dots = root.querySelectorAll('[data-hdot]'), rings = root.querySelectorAll('[data-hring]'), fill = root.querySelector('[data-hfill]');

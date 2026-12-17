@@ -21,6 +21,7 @@ e abra http://localhost:8080. Na Vercel, o `vercel.json` faz o mesmo com `cleanU
 | `/servicos` | `servicos.html` | Seletor de serviços (troca imagem/descrição/itens) + etapas Pré-obra / Obra / Pós-obra |
 | `/obras` | `obras.html` | Portfólio com filtros por tipo de imóvel e por tipo de intervenção (Retrofit, Reforma completa, Reforma parcial). As obras não têm página própria: `/obras/<nome>` redireciona para `/obras` |
 | `/sobre` | `sobre.html` | História, números, pilares, missão/visão/valores |
+| `/privacidade` | `privacidade.html` | Política de Privacidade (LGPD), linkada no rodapé e no formulário |
 
 Links e caminhos de imagens e scripts são absolutos (`/obras`, `/assets/...`).
 
@@ -28,7 +29,8 @@ Links e caminhos de imagens e scripts são absolutos (`/obras`, `/assets/...`).
 
 ```
 quali-obras-site/
-├── index.html, servicos.html, obras.html, sobre.html
+├── index.html, servicos.html, obras.html, sobre.html, privacidade.html
+├── favicon.svg, apple-touch-icon.png
 ├── vercel.json             # URLs sem .html, redirecionamentos dos endereços antigos
 ├── tools/dev_server.py     # servidor local com as mesmas URLs da Vercel
 ├── js/
@@ -48,18 +50,19 @@ quali-obras-site/
 
 ## Seções (em ordem)
 
-1. **Header** fixo: transparente sobre o hero, ganha fundo azul ao rolar. Logo à esquerda, menu central, Instagram/LinkedIn e botão WhatsApp à direita.
-2. **Hero**: foto de fundo (`hero-canteiro.jpg`), slogan "Seu imóvel renovado, no prazo combinado.", CTA "Solicite um orçamento".
+1. **Header** fixo: transparente sobre o hero, ganha fundo azul sólido ao rolar (nas páginas internas já é sólido). Logo à esquerda, menu central, Instagram e botão WhatsApp à direita.
+2. **Hero**: foto de fundo, slogan "Seu imóvel renovado, no prazo combinado.", porte mínimo de 400 m², botão "Pedir orçamento no WhatsApp", botão "Ver obras" e os clientes principais.
 3. **Números**: +200 obras, +100 mil m² reformados, +10 anos (contadores animados).
 4. **Faixa "Retrofit e reforma para…"**: palavra final rotativa em loop.
 5. **Por que famílias e empresas escolhem a Quali Obras**: 3 compromissos. A linha divisória fica azul no hover.
 6. **O problema que resolvemos**: vídeo de fundo + texto.
 7. **Serviços**: acordeão (4 serviços) que troca a imagem à direita com crossfade.
 8. **Portfólio**: 1 obra em destaque + 2 obras ao lado.
-9. **Como trabalhamos**: linha do tempo de 4 etapas com animação automática em loop (contorna o círculo → preenche → avança).
-10. **Perguntas frequentes**: acordeão.
-11. **Orçamento**: formulário completo + contatos.
-12. **Rodapé** e botão flutuante "Posso ajudar?" (WhatsApp).
+9. **Depoimentos**: carrossel com logo do cliente.
+10. **Como trabalhamos**: linha do tempo de 4 etapas com animação automática em loop (contorna o círculo → preenche → avança).
+11. **Perguntas frequentes**: acordeão.
+12. **Orçamento**: formulário + contatos (WhatsApp comercial e engenharia).
+13. **Rodapé** e botão flutuante "Posso ajudar?" (WhatsApp comercial).
 
 ## Animações (js/main.js)
 
@@ -68,7 +71,8 @@ O script respeita `prefers-reduced-motion`.
 
 ## Pendências (TODO)
 
-- [ ] **Formulário**: hoje só mostra a confirmação. Integrar o envio em `js/main.js` (procure `TODO`): backend próprio, Formspree, EmailJS ou similar. Também enviar o e-mail de confirmação ao cliente, que o texto da página promete.
+- [ ] **Formulário**: criar o formulário no Formspree (formspree.io) apontando para contato@qualiobra.eng.br e colar o endereço (`https://formspree.io/f/xxxxxxx`) em `data-endpoint` do `<form id="orcamento-form">` em `index.html`. Enquanto estiver vazio, o envio abre o WhatsApp comercial com o pedido já escrito.
+- [ ] **Domínio próprio**: adicionar `qualiobra.eng.br` e `www.qualiobra.eng.br` no projeto da Vercel (Settings → Domains), apontar o DNS e redirecionar o `.vercel.app` para ele. Depois trocar `https://quali-obras-site-nine.vercel.app` pelo domínio nas tags `og:url` e `og:image` das 5 páginas.
 - [ ] **Dados reais** no lugar dos colchetes `[...]`: telefone, WhatsApp (`https://wa.me/5521964083441`), e-mail, endereço, CNPJ, horário de atendimento, links de Instagram/LinkedIn, nomes e descrições das obras, prazo do orçamento e anos de garantia no FAQ, porte mínimo de obra.
 - [ ] **Imagens**: `hero-canteiro.jpg`, `obra-escola.jpg`, `obra-escritorio.jpg`, `obra-farmacia.jpg` e o vídeo foram gerados por IA. A farmácia tem um nome fictício na fachada. Trocar por fotos reais da empresa.
 - [ ] `obra-guindaste.jpg` tem baixa resolução (610×327): substituir por uma versão maior.

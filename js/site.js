@@ -40,6 +40,11 @@
       }
     }
     svcBtns.forEach((b, i) => b.addEventListener('click', () => select(i)));
+    // Links "Ver o serviço" da página inicial abrem direto no serviço certo (/servicos#reformas etc.)
+    const SLUGS = ['retrofit', 'reformas', 'gerenciamento', 'laudos'];
+    const fromHash = () => { const k = SLUGS.indexOf(location.hash.slice(1)); if (k >= 0) select(k); };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
   }
 
   /* ---------- Obras: filtros ---------- */
