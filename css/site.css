@@ -85,9 +85,6 @@ div:has(> [data-count]) {
   html.qo-menu-aberto { overflow: hidden; }
   html.qo-menu-aberto header[data-header] { background: #0A1838 !important; box-shadow: none !important; }
 
-  /* O WhatsApp já está no header: o botão flutuante sai para não cobrir o texto */
-  [data-float] { display: none !important; }
-
   /* ---------- Como trabalhamos: linha do tempo vertical ---------- */
   [data-hsteps] ol { grid-template-columns: 1fr !important; gap: 40px !important; }
   [data-hsteps] li { display: grid !important; grid-template-columns: 64px minmax(0, 1fr); gap: 6px 20px !important; align-items: start; }

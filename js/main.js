@@ -163,7 +163,6 @@
         g.set(header, { backgroundColor: 'rgba(10,24,56,0)' });
         ST.create({ start: 80, end: 'max', onToggle: (self) => g.to(header, { backgroundColor: self.isActive ? 'rgba(10,24,56,1)' : 'rgba(10,24,56,0)', boxShadow: self.isActive ? '0 8px 24px rgba(5,14,40,0.22)' : '0 0 0 rgba(0,0,0,0)', duration: 0.35 }) });
       }
-      g.from('[data-float]', { y: 80, opacity: 0, duration: 0.8, delay: 1.2, ease: 'back.out(1.6)' });
       const dots = root.querySelectorAll('[data-hdot]'), rings = root.querySelectorAll('[data-hring]'), fill = root.querySelector('[data-hfill]');
       const steps = root.querySelector('[data-hsteps]');
       if (dots.length && fill) {

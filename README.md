@@ -63,7 +63,7 @@ quali-obras-site/
 10. **Como trabalhamos**: linha do tempo de 4 etapas com animação automática em loop (contorna o círculo → preenche → avança).
 11. **Perguntas frequentes**: acordeão.
 12. **Orçamento**: formulário + contatos (WhatsApp comercial e engenharia).
-13. **Rodapé** e botão flutuante "Posso ajudar?" (WhatsApp comercial).
+13. **Rodapé**.
 
 ## Animações (js/main.js)
 

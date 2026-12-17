@@ -99,7 +99,6 @@
   if (!anim) return;
   g.context(() => {
     g.from('[data-hero]', { y: 50, opacity: 0, duration: 1, ease: 'power4.out', stagger: 0.1, delay: 0.1 });
-    g.from('[data-float]', { y: 80, opacity: 0, duration: 0.8, delay: 1, ease: 'back.out(1.6)' });
     if (ST) {
       root.querySelectorAll('[data-reveal]').forEach((el) => g.from(el, { y: 40, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
       root.querySelectorAll('[data-stagger]').forEach((grp) => g.from(grp.children, { y: 50, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.1, scrollTrigger: { trigger: grp, start: 'top 85%' } }));
